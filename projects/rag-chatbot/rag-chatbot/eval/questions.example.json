@@ -1,0 +1,4 @@
+[
+  {"question": "What is the refund period?", "must_contain": ["30 days"]},
+  {"question": "Who is the author of the report?", "must_contain": ["Jane Doe"]}
+]

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TF-IDF vs Transformers for Urdu | Muhammad Hamza Sajid</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/project.css">
+    <link rel="stylesheet" href="../styles/article.css">
+    <link rel="stylesheet" href="../styles/motion.css">
+    <link rel="stylesheet" href="../styles/cursor.css">
+    <link rel="stylesheet" href="../styles/chatbot.css">
+    <link rel="stylesheet" href="../styles/lightmode.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../img/hamza.jpg">
+    <!-- SEO -->
+    <meta name="description" content="Roman Urdu sentiment: data cleaning, nine TF-IDF setups with real scores, and how a transformer is set up for a fair comparison.">
+    <meta name="author" content="Muhammad Hamza Sajid">
+    <meta name="theme-color" content="#191d2b">
+    <link rel="canonical" href="https://muhammadhamza-aiengineer.github.io/Portfolio/articles/tfidf-vs-transformers.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Muhammad Hamza Sajid">
+    <meta property="og:title" content="TF-IDF vs Transformers for Urdu | Muhammad Hamza Sajid">
+    <meta property="og:description" content="Roman Urdu sentiment: data cleaning, nine TF-IDF setups with real scores, and how a transformer is set up for a fair comparison.">
+    <meta property="og:url" content="https://muhammadhamza-aiengineer.github.io/Portfolio/articles/tfidf-vs-transformers.html">
+    <meta property="og:image" content="https://muhammadhamza-aiengineer.github.io/Portfolio/img/blog3.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TF-IDF vs Transformers for Urdu | Muhammad Hamza Sajid">
+    <meta name="twitter:description" content="Roman Urdu sentiment: data cleaning, nine TF-IDF setups with real scores, and how a transformer is set up for a fair comparison.">
+    <meta name="twitter:image" content="https://muhammadhamza-aiengineer.github.io/Portfolio/img/blog3.jpg">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "TF-IDF vs Transformers for Urdu",
+      "description": "Roman Urdu sentiment: data cleaning, nine TF-IDF setups with real scores, and how a transformer is set up for a fair comparison.",
+      "image": "https://muhammadhamza-aiengineer.github.io/Portfolio/img/blog3.jpg",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "inLanguage": "en",
+      "keywords": "Roman Urdu sentiment analysis",
+      "author": {
+        "@id": "https://muhammadhamza-aiengineer.github.io/Portfolio/#person"
+      },
+      "mainEntityOfPage": "https://muhammadhamza-aiengineer.github.io/Portfolio/articles/tfidf-vs-transformers.html",
+      "publisher": {
+        "@id": "https://muhammadhamza-aiengineer.github.io/Portfolio/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://muhammadhamza-aiengineer.github.io/Portfolio/#person",
+      "name": "Muhammad Hamza Sajid",
+      "jobTitle": "AI Engineer",
+      "url": "https://muhammadhamza-aiengineer.github.io/Portfolio/",
+      "image": "https://muhammadhamza-aiengineer.github.io/Portfolio/img/hamza.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammadhamzaaiengineer",
+        "https://github.com/muhammadhamza-AiEngineer"
+      ],
+      "knowsAbout": [
+        "Python",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Retrieval-Augmented Generation",
+        "Large Language Models"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://muhammadhamza-aiengineer.github.io/Portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blogs",
+          "item": "https://muhammadhamza-aiengineer.github.io/Portfolio/#blogs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TF-IDF vs Transformers for Urdu",
+          "item": "https://muhammadhamza-aiengineer.github.io/Portfolio/articles/tfidf-vs-transformers.html"
+        }
+      ]
+    }
+  ]
+}</script>
+    <!-- /SEO -->
+</head>
+
+<body class="main-content">
+    <script>try{if(localStorage.getItem("hs-theme")==="light")document.body.classList.add("light-mode")}catch(e){}</script>
+    <div class="art-progress"></div>
+    <main class="proj-page" data-motion-root>
+        <div class="proj-wrap">
+            <a class="proj-back" href="../index.html#blogs"><i class="fas fa-arrow-left"></i> Back to blogs</a>
+            <div class="main-title">
+                <h2>TF-IDF vs <span>Transformers for Urdu</span><span class="bg-text">nlp</span></h2>
+            </div>
+            <div class="art-meta">
+                <span><img src="../img/hamza.jpg" alt="Muhammad Hamza Sajid">Muhammad Hamza Sajid</span>
+                <span><i class="far fa-calendar"></i>28 Nov 2026</span>
+                <span><i class="far fa-clock"></i>3 min read</span>
+            </div>
+            <article class="art-body">
+                <div class="proj-chips"><span>NLP</span><span>Roman Urdu</span><span>TF-IDF</span><span>Hugging Face</span></div>
+                <p>Informal Roman Urdu is messy: one word, many spellings. This article covers the data cleaning, the TF-IDF results measured so far, and how the transformer is set up for a fair comparison.</p>
+                <div class="proj-shot"><img src="../img/blog3.jpg" alt="TF-IDF vs Transformers for Urdu"></div>
+                <div class="proj-note"><strong>Status.</strong> The TF-IDF numbers below are measured. The transformer fine-tune is prepared on the same split but its result is not in yet, so it is marked as pending and this article will be updated.</div><h3 class="art-h">Summary</h3><ul class="proj-features"><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>The dataset was cleaned from 20,229 to <strong>19,356</strong> sentences, then split 80/20 into 15,484 train and 3,872 test.</p></li><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Best TF-IDF setup (word + character n-grams with Logistic Regression): <mark class="hl">66.8% accuracy, 0.658 macro-F1</mark>.</p></li><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Character n-grams beat word n-grams, which fits a language with no standard Roman spelling.</p></li></ul><h3 class="art-h">The data is noisy</h3><p>Three classes, not evenly balanced: 8,332 neutral, 5,793 positive and 5,231 negative sentences. The median sentence has 10 words. Cleaning removed 873 rows:</p><div class="art-table"><table><thead><tr><th>Removed</th><th>Rows</th></tr></thead><tbody><tr><td>Missing text</td><td>1</td></tr><tr><td>Empty after cleaning</td><td>213</td></tr><tr><td>Same text, conflicting labels</td><td>187</td></tr><tr><td>Duplicates</td><td>472</td></tr></tbody></table></div><h3 class="art-h">Normalising informal text</h3><p>Before vectorising, every sentence is lowercased, stripped of links and @handles, has look-alike Urdu letters mapped to one form, and has stretched letters squeezed (<code>acchaaaa</code> becomes <code>acchaa</code>).</p><pre class="proj-code">text = str(text).lower()
+text = URL.sub(<span class="s">" "</span>, text)            <span class="c"># links</span>
+text = HANDLE.sub(<span class="s">" "</span>, text)         <span class="c"># @mentions and #tags</span>
+text = text.translate(CHAR_MAP)      <span class="c"># look-alike Urdu letters -&gt; one form</span>
+text = REPEATS.sub(r<span class="s">"\1\1"</span>, text)     <span class="c"># "acchaaaa" -&gt; "acchaa"</span></pre><h3 class="art-h">Nine setups, one winner</h3><p>Three feature sets times three classifiers, each scored with 5-fold cross-validation on the training split. The winner was then checked once on the test set.</p><div class="art-table"><table><thead><tr><th>Features</th><th>Classifier</th><th>CV accuracy</th><th>CV macro-F1</th></tr></thead><tbody><tr class="best"><td>word + char</td><td>Logistic Regression</td><td>66.7%</td><td>0.654</td></tr><tr><td>char 2-5gram</td><td>Logistic Regression</td><td>65.8%</td><td>0.643</td></tr><tr><td>char 2-5gram</td><td>Linear SVM</td><td>65.1%</td><td>0.641</td></tr><tr><td>word + char</td><td>Linear SVM</td><td>64.9%</td><td>0.640</td></tr><tr><td>word 1-2gram</td><td>Logistic Regression</td><td>64.1%</td><td>0.626</td></tr><tr><td>word + char</td><td>Complement NB</td><td>63.2%</td><td>0.625</td></tr><tr><td>word 1-2gram</td><td>Linear SVM</td><td>63.2%</td><td>0.621</td></tr><tr><td>char 2-5gram</td><td>Complement NB</td><td>62.0%</td><td>0.611</td></tr><tr><td>word 1-2gram</td><td>Complement NB</td><td>61.1%</td><td>0.608</td></tr></tbody></table></div><h3 class="art-h">Why character n-grams help</h3><p>Roman Urdu has no standard spelling: <code>acha</code>, <code>achha</code> and <code>accha</code> are the same word. Word features treat them as three different tokens, while character n-grams share most of their pieces. In the table, character features beat word features with the same classifier (0.643 vs 0.626 macro-F1 for Logistic Regression).</p><p>On the test set the model reached 66.8% accuracy. Per-class F1 was 0.710 for neutral, 0.646 for positive and 0.617 for negative.</p><h3 class="art-h">The transformer side</h3><p>The comparison uses <code>xlm-roberta-base</code> on the <strong>same</strong> train and test sentences: 3 epochs, batch size 32, learning rate 2e-5, max length 64. It is meant to run on a free Colab GPU.</p><div class="art-table"><table><thead><tr><th>Model</th><th>Accuracy</th><th>Macro-F1</th></tr></thead><tbody><tr class="best"><td>TF-IDF + Logistic Regression</td><td>66.8%</td><td>0.658</td></tr><tr><td>xlm-roberta-base (fine-tuned)</td><td>Pending</td><td>Pending</td></tr></tbody></table></div><p>A transformer is not guaranteed to win here. Noisy labels, informal spelling and a small dataset can all limit it, and Roman script is rare in pre-training data. Either outcome is a useful result, as long as both models are scored on identical data.</p>
+                <div class="proj-btns">
+                    <a class="main-btn" href="../projects/urdu-sentiment.html">
+                        <span class="btn-text">View the project</span>
+                        <span class="btn-icon"><i class="fas fa-external-link-alt"></i></span>
+                    </a>
+                    <a class="main-btn" href="../index.html#blogs">
+                        <span class="btn-text">All articles</span>
+                        <span class="btn-icon"><i class="far fa-newspaper"></i></span>
+                    </a>
+                </div>
+                <div class="art-nav"><a class="proj-card" href="rag-chatbot.html"><small>Next article</small><strong>How I Built a RAG Chatbot</strong></a><a class="proj-card" href="fastapi-titanic.html"><small>Next article</small><strong>Titanic to API with FastAPI</strong></a></div>
+            </article>
+        </div>
+    </main>
+
+    <div class="controls">
+        <a class="control" data-id="home" href="../index.html#home" aria-label="Home"><i class="fas fa-home"></i></a>
+        <a class="control" data-id="about" href="../index.html#about" aria-label="About"><i class="fas fa-user"></i></a>
+        <a class="control" data-id="portfolio" href="../index.html#portfolio" aria-label="Portfolio"><i class="fas fa-briefcase"></i></a>
+        <a class="control active-btn" data-id="blogs" href="../index.html#blogs" aria-label="Blogs"><i class="far fa-newspaper"></i></a>
+        <a class="control" data-id="contact" href="../index.html#contact" aria-label="Contact"><i class="fas fa-envelope-open"></i></a>
+    </div>
+    <div class="theme-btn">
+        <i class="fas fa-adjust"></i>
+    </div>
+    <script src="../scripts/project.js"></script>
+    <script src="../scripts/article.js"></script>
+    <script src="../scripts/motion.js"></script>
+    <script src="../scripts/cursor.js"></script>
+    <script src="../scripts/chatbot-kb.js"></script>
+    <script src="../scripts/chatbot.js"></script>
+</body>
+
+</html>

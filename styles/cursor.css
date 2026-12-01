@@ -1,0 +1,23 @@
+/* Figma-style cursor: a coloured arrow plus a trailing name tag, shown only over interactive / hover-effect elements.
+   Uses the site's own colour tokens, so it follows the dark / light theme. Mouse and trackpad only. */
+html.cursor-on, html.cursor-on * { cursor: none !important; }
+
+.fcur-a, .fcur-t {
+  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0; will-change: transform;
+  transition: opacity 0.2s ease, scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.fcur-a { color: var(--color-secondary); scale: 0.4; transform-origin: 4px 3px; }
+.fcur-a svg { display: block; margin: -3px 0 0 -4px; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35)); }
+.fcur-t {
+  scale: 0.6; transform-origin: 0 0; padding: 3px 11px 4px; border-radius: 4px 14px 14px 14px;
+  background: var(--color-secondary); color: #fff; font: 600 12px/1.5 "Poppins", system-ui, sans-serif; letter-spacing: 0.02em;
+  white-space: nowrap; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+.fcur.on .fcur-a, .fcur.on .fcur-t { opacity: 1; scale: 1; }
+.fcur.down .fcur-a { scale: 0.82; }
+.fcur.down .fcur-t { scale: 0.94; }
+.fcur-t.pop { animation: fcur-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes fcur-pop { from { transform-origin: 0 0; scale: 0.85; } to { scale: 1; } }
+
+@media (hover: none), (pointer: coarse) { .fcur-a, .fcur-t { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fcur-a, .fcur-t { transition: none; } .fcur-t.pop { animation: none; } }

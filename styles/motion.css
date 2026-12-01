@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Motion layer
+   - Purely additive: uses only the existing colour tokens (--color-*), no new colours.
+   - Everything is gated behind html.js-motion, which scripts/motion.js adds only when the
+     visitor has NOT asked for reduced motion. Without it the site renders exactly as before.
+   - Animates opacity / transform / translate / scale / rotate only (compositor friendly).
+   - Individual transform properties (translate, scale, rotate) are used for reveal and magnetic
+     effects so they never collide with the existing `transform` hover rules.
+   ========================================================================== */
+
+html.js-motion {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spot: color-mix(in srgb, var(--color-secondary) 16%, transparent);
+}
+
+/* ---------- 1. Section transition (replaces the harsh scaleY wipe) ---------- */
+html.js-motion .active {
+  animation: section-in 0.7s var(--ease-out) both;
+}
+@keyframes section-in {
+  from { opacity: 0; transform: translateY(26px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- 2. Scroll / activation reveal ---------- */
+/* JS tags targets with .rv, then adds .in when they enter the viewport.
+   --i (set by JS) staggers siblings that appear together. */
+html.js-motion .rv.rv {
+  opacity: 0;
+  translate: 0 32px;
+  transition-property: opacity, translate, transform, border-color, box-shadow, background-color, color, filter;
+  transition-duration: 0.85s, 0.85s, 0.4s, 0.4s, 0.4s, 0.4s, 0.4s, 0.4s;
+  transition-timing-function: var(--ease-out), var(--ease-out), ease-in-out, ease-in-out, ease-in-out, ease-in-out, ease-in-out, ease-in-out;
+  transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s, 0s, 0s, 0s, 0s, 0s;
+}
+html.js-motion .rv.rv.in { opacity: 1; translate: 0 0; }
+html.js-motion .rv.rv.rv-fade { translate: 0 0; }
+html.js-motion .rv.rv.rv-left  { translate: -40px 0; }
+html.js-motion .rv.rv.rv-left.in { translate: 0 0; }
+html.js-motion .rv.rv.rv-zoom  { translate: 0 20px; scale: 0.94; transition-property: opacity, translate, scale, transform, border-color, box-shadow, background-color, color, filter; transition-duration: 0.85s, 0.85s, 0.85s, 0.4s, 0.4s, 0.4s, 0.4s, 0.4s; transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-out), ease-in-out, ease-in-out, ease-in-out, ease-in-out, ease-in-out; transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s, 0s, 0s, 0s, 0s; }
+html.js-motion .rv.rv.rv-zoom.in { scale: 1; }
+
+/* Skill bars fill from the left when their row reveals (scaleX keeps it off the layout path) */
+html.js-motion .about-stats .progress-bars .progress-bar .progress-con .progress span {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.3s var(--ease-out) calc(var(--i, 0) * 80ms + 0.25s);
+}
+html.js-motion .about-stats .progress-bars .progress-bar.in .progress-con .progress span {
+  transform: scaleX(1);
+}
+
+/* ---------- 3. Scroll progress bar ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--color-secondary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* ---------- 4. Navigation dots: tooltip, active pulse, press feedback ---------- */
+html.js-motion .controls .control {
+  position: relative;
+  transition: background-color 0.4s ease-in-out, translate 0.35s var(--ease-out), scale 0.25s var(--ease-spring), box-shadow 0.3s ease;
+}
+html.js-motion .controls .control:active { scale: 0.9; }
+html.js-motion .controls .active-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-secondary);
+  pointer-events: none;
+  animation: nav-ring 2.8s ease-out infinite;
+}
+@keyframes nav-ring {
+  0%   { transform: scale(1);    opacity: 0.55; }
+  70%  { transform: scale(1.5);  opacity: 0; }
+  100% { transform: scale(1.5);  opacity: 0; }
+}
+@media (hover: hover) and (min-width: 601px) {
+  html.js-motion .controls .control:hover { scale: 1.1; }
+  html.js-motion .controls .control::after {
+    content: attr(data-label);
+    position: absolute;
+    right: calc(100% + 14px);
+    top: 50%;
+    translate: 10px -50%;
+    padding: 0.2rem 0.8rem;
+    border-radius: 999px;
+    background: var(--color-secondary);
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, translate 0.3s var(--ease-out);
+  }
+  html.js-motion .controls .control:hover::after,
+  html.js-motion .controls .control:focus-visible::after { opacity: 1; translate: 0 -50%; }
+}
+
+/* ---------- 5. Theme button ---------- */
+html.js-motion .theme-btn {
+  overflow: hidden;
+  transition: translate 0.35s var(--ease-out), scale 0.25s var(--ease-spring), transform 0.1s ease-in-out;
+}
+html.js-motion .theme-btn i { transition: rotate 0.7s var(--ease-spring); }
+@media (hover: hover) { html.js-motion .theme-btn:hover { scale: 1.08; } }
+
+/* circular theme reveal (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.vt-run *, html.vt-run *::before, html.vt-run *::after { transition: none !important; }
+
+/* ---------- 6. Buttons: ripple, icon nudge, magnetic ---------- */
+html.js-motion .main-btn { transition: translate 0.35s var(--ease-out), box-shadow 0.3s ease; }
+html.js-motion .main-btn:active { scale: 0.97; }
+html.js-motion .main-btn .btn-icon i { display: inline-block; transition: translate 0.3s var(--ease-out); }
+html.js-motion .main-btn:hover .btn-icon i { animation: icon-nudge 0.7s var(--ease-out); }
+@keyframes icon-nudge {
+  0%   { translate: 0 0; }
+  35%  { translate: 0 4px; }
+  70%  { translate: 0 -2px; }
+  100% { translate: 0 0; }
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  transform: scale(0);
+  pointer-events: none;
+  animation: ripple 0.65s ease-out forwards;
+}
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+/* ---------- 7. Cards ---------- */
+/* about stats + blog: lift (existing) plus a soft cursor spotlight */
+html.js-motion .about-container .right-about .about-item,
+html.js-motion .blogs .blog { position: relative; }
+html.js-motion .about-item::after,
+html.js-motion .blogs .blog::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+html.js-motion .about-item:hover::after,
+html.js-motion .blogs .blog:hover::after { opacity: 1; }
+
+/* project cards: image zoom, lift, staggered overlay content */
+html.js-motion .portfolios .portfolio-item {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+html.js-motion .portfolios .portfolio-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
+}
+html.js-motion .portfolio-item .image { overflow: hidden; border-radius: 15px; }
+html.js-motion .portfolio-item .image img { transition: transform 0.9s var(--ease-out), filter 0.4s ease; }
+html.js-motion .portfolio-item:hover .image img { transform: scale(1.08); }
+html.js-motion .portfolio-item .hover-items {
+  transition: opacity 0.4s ease-in-out, transform 0.5s var(--ease-out);
+}
+html.js-motion .portfolio-item .hover-items > * {
+  translate: 0 16px;
+  opacity: 0;
+  transition: translate 0.55s var(--ease-out), opacity 0.45s ease;
+}
+html.js-motion .portfolio-item:hover .hover-items > * { translate: 0 0; opacity: 1; }
+html.js-motion .portfolio-item:hover .hover-items > :nth-child(1) { transition-delay: 0.08s; }
+html.js-motion .portfolio-item:hover .hover-items > :nth-child(2) { transition-delay: 0.15s; }
+html.js-motion .portfolio-item:hover .hover-items > :nth-child(3) { transition-delay: 0.22s; }
+html.js-motion .portfolio-item:hover .hover-items > :nth-child(4) { transition-delay: 0.29s; }
+html.js-motion .portfolio-item .hover-items .icons .icon:hover { transform: translateY(-4px) scale(1.1); }
+
+/* timeline */
+html.js-motion .timeline .timeline-item .tl-icon { transition: transform 0.45s var(--ease-spring); }
+html.js-motion .timeline .timeline-item:hover .tl-icon { transform: scale(1.12) rotate(8deg); }
+
+/* social icons */
+html.js-motion .contact-content-con .left-contact .contact-icon a {
+  transition: all 0.4s ease-in-out, translate 0.35s var(--ease-out);
+}
+html.js-motion .contact-content-con .left-contact .contact-icon a:hover { transform: translateY(-4px); }
+
+/* ---------- 8. Form micro-interactions ---------- */
+html.js-motion .contact-content-con .right-contact .input-control input,
+html.js-motion .contact-content-con .right-contact .input-control textarea {
+  transition: box-shadow 0.3s ease, translate 0.3s var(--ease-out), background-color 0.4s ease-in-out;
+}
+html.js-motion .contact-content-con .right-contact .input-control input:focus,
+html.js-motion .contact-content-con .right-contact .input-control textarea:focus {
+  box-shadow: 0 0 0 2px var(--color-secondary), 0 8px 22px rgba(0, 0, 0, 0.18);
+  translate: 0 -2px;
+}
+html.js-motion .contact-content-con .right-contact input::placeholder,
+html.js-motion .contact-content-con .right-contact textarea::placeholder { transition: opacity 0.3s ease; }
+html.js-motion .contact-content-con .right-contact input:focus::placeholder,
+html.js-motion .contact-content-con .right-contact textarea:focus::placeholder { opacity: 0.35; }
+
+/* ---------- 9. Accessibility: visible, animated focus ring ---------- */
+html.js-motion a:focus-visible,
+html.js-motion .control:focus-visible,
+html.js-motion .theme-btn:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 4px;
+}
+
+/* Belt and braces: if the preference flips while the page is open, stop everything */
+@media (prefers-reduced-motion: reduce) {
+  html.js-motion *, html.js-motion *::before, html.js-motion *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  html.js-motion .rv.rv { opacity: 1; translate: none; scale: none; }
+  html.js-motion .about-stats .progress-bar .progress span { transform: none; }
+  .scroll-progress { display: none; }
+}

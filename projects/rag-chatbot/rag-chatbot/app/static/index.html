@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask your documents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="library">
+    <h1>Ask your<br>documents</h1>
+    <p class="lede">Upload PDFs, then ask anything. Every answer points back to the page it came from.</p>
+
+    <label class="drop" id="drop" tabindex="0">
+      <input type="file" id="file" accept="application/pdf" multiple hidden>
+      <strong>Drop PDFs here</strong>
+      <span>or click to choose files</span>
+    </label>
+    <p class="status" id="upStatus" role="status"></p>
+
+    <div class="lib-head"><h2>Your library</h2><span id="scopeNote"></span></div>
+    <ul id="docs" class="docs"></ul>
+  </aside>
+
+  <main class="chat">
+    <div id="log" class="log" aria-live="polite">
+      <div class="empty" id="empty">
+        <p class="big">Nothing asked yet.</p>
+        <p>Upload a PDF on the left, then type a question below.</p>
+      </div>
+    </div>
+    <form id="form" class="ask">
+      <textarea id="q" rows="1" placeholder="Ask a question about your documents" aria-label="Question"></textarea>
+      <button id="send" type="submit">Ask</button>
+    </form>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

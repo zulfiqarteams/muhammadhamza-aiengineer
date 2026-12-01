@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic to API with FastAPI | Muhammad Hamza Sajid</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/project.css">
+    <link rel="stylesheet" href="../styles/article.css">
+    <link rel="stylesheet" href="../styles/motion.css">
+    <link rel="stylesheet" href="../styles/cursor.css">
+    <link rel="stylesheet" href="../styles/chatbot.css">
+    <link rel="stylesheet" href="../styles/lightmode.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../img/hamza.jpg">
+    <!-- SEO -->
+    <meta name="description" content="Turn a scikit-learn Titanic model into a FastAPI service with validation, tests and Docker, with real cross-validation and test results.">
+    <meta name="author" content="Muhammad Hamza Sajid">
+    <meta name="theme-color" content="#191d2b">
+    <link rel="canonical" href="https://muhammadhamza-aiengineer.github.io/Portfolio/articles/fastapi-titanic.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Muhammad Hamza Sajid">
+    <meta property="og:title" content="Titanic to API with FastAPI | Muhammad Hamza Sajid">
+    <meta property="og:description" content="Turn a scikit-learn Titanic model into a FastAPI service with validation, tests and Docker, with real cross-validation and test results.">
+    <meta property="og:url" content="https://muhammadhamza-aiengineer.github.io/Portfolio/articles/fastapi-titanic.html">
+    <meta property="og:image" content="https://muhammadhamza-aiengineer.github.io/Portfolio/img/blog2.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Titanic to API with FastAPI | Muhammad Hamza Sajid">
+    <meta name="twitter:description" content="Turn a scikit-learn Titanic model into a FastAPI service with validation, tests and Docker, with real cross-validation and test results.">
+    <meta name="twitter:image" content="https://muhammadhamza-aiengineer.github.io/Portfolio/img/blog2.jpg">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Titanic to API with FastAPI",
+      "description": "Turn a scikit-learn Titanic model into a FastAPI service with validation, tests and Docker, with real cross-validation and test results.",
+      "image": "https://muhammadhamza-aiengineer.github.io/Portfolio/img/blog2.jpg",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "inLanguage": "en",
+      "keywords": "FastAPI machine learning API",
+      "author": {
+        "@id": "https://muhammadhamza-aiengineer.github.io/Portfolio/#person"
+      },
+      "mainEntityOfPage": "https://muhammadhamza-aiengineer.github.io/Portfolio/articles/fastapi-titanic.html",
+      "publisher": {
+        "@id": "https://muhammadhamza-aiengineer.github.io/Portfolio/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://muhammadhamza-aiengineer.github.io/Portfolio/#person",
+      "name": "Muhammad Hamza Sajid",
+      "jobTitle": "AI Engineer",
+      "url": "https://muhammadhamza-aiengineer.github.io/Portfolio/",
+      "image": "https://muhammadhamza-aiengineer.github.io/Portfolio/img/hamza.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammadhamzaaiengineer",
+        "https://github.com/muhammadhamza-AiEngineer"
+      ],
+      "knowsAbout": [
+        "Python",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Retrieval-Augmented Generation",
+        "Large Language Models"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://muhammadhamza-aiengineer.github.io/Portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blogs",
+          "item": "https://muhammadhamza-aiengineer.github.io/Portfolio/#blogs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Titanic to API with FastAPI",
+          "item": "https://muhammadhamza-aiengineer.github.io/Portfolio/articles/fastapi-titanic.html"
+        }
+      ]
+    }
+  ]
+}</script>
+    <!-- /SEO -->
+</head>
+
+<body class="main-content">
+    <script>try{if(localStorage.getItem("hs-theme")==="light")document.body.classList.add("light-mode")}catch(e){}</script>
+    <div class="art-progress"></div>
+    <main class="proj-page" data-motion-root>
+        <div class="proj-wrap">
+            <a class="proj-back" href="../index.html#blogs"><i class="fas fa-arrow-left"></i> Back to blogs</a>
+            <div class="main-title">
+                <h2>Titanic to <span>API with FastAPI</span><span class="bg-text">api</span></h2>
+            </div>
+            <div class="art-meta">
+                <span><img src="../img/hamza.jpg" alt="Muhammad Hamza Sajid">Muhammad Hamza Sajid</span>
+                <span><i class="far fa-calendar"></i>28 Nov 2026</span>
+                <span><i class="far fa-clock"></i>3 min read</span>
+            </div>
+            <article class="art-body">
+                <div class="proj-chips"><span>Scikit-learn</span><span>FastAPI</span><span>Docker</span><span>Pandas</span></div>
+                <p>A model in a notebook helps nobody. This is how a Titanic survival model went from a raw CSV to an API anyone can call, and what kept it honest on the way.</p>
+                <div class="proj-shot"><img src="../img/blog2.jpg" alt="Titanic to API with FastAPI"></div>
+                <h3 class="art-h">Summary</h3><ul class="proj-features"><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Feature engineering lives <strong>inside</strong> the saved pipeline, so the API accepts raw passenger fields.</p></li><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Logistic Regression won: <mark class="hl">82.6% CV accuracy</mark> against a 61.7% baseline, and 83.2% on 179 unseen passengers.</p></li><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Docker trains the model while building the image, so code and model never drift apart.</p></li></ul><h3 class="art-h">Start with a baseline</h3><p>Before any tuning, a model that always predicts the most common outcome scores <strong>61.7%</strong>. Every real model has to beat that. Four candidates were compared with 5-fold cross-validation on the training split:</p><div class="art-table"><table><thead><tr><th>Model</th><th>CV accuracy</th><th>Std</th></tr></thead><tbody><tr class="best"><td>Logistic Regression</td><td>82.6%</td><td>±2.1</td></tr><tr><td>Gradient Boosting</td><td>82.2%</td><td>±3.0</td></tr><tr><td>Random Forest</td><td>81.7%</td><td>±1.8</td></tr><tr><td>Baseline (most frequent)</td><td>61.7%</td><td>±0.3</td></tr></tbody></table></div><p>The top three sit within one standard deviation of each other. With that little separation, the simplest model is the sensible pick.</p><h3 class="art-h">Features inside the pipeline</h3><p>A title from the name (Mr, Mrs, Miss, Master), family size, whether the passenger travelled alone, whether a cabin is known, and a log of the fare because fares are heavily right-skewed. All of it runs inside one scikit-learn <code>Pipeline</code>, so training and serving use <strong>identical</strong> code.</p><pre class="proj-code">df[<span class="s">"FamilySize"</span>] = df[<span class="s">"SibSp"</span>].fillna(<span class="n">0</span>) + df[<span class="s">"Parch"</span>].fillna(<span class="n">0</span>) + <span class="n">1</span>
+df[<span class="s">"IsAlone"</span>]    = (df[<span class="s">"FamilySize"</span>] == <span class="n">1</span>).astype(int)
+df[<span class="s">"HasCabin"</span>]   = df[<span class="s">"Cabin"</span>].notna().astype(int)
+df[<span class="s">"FareLog"</span>]    = np.log1p(df[<span class="s">"Fare"</span>].astype(float))   <span class="c"># Fare is right-skewed</span></pre><pre class="proj-code">Pipeline([
+    (<span class="s">"features"</span>, FunctionTransformer(engineer)),   <span class="c"># raw rows -&gt; features</span>
+    (<span class="s">"prep"</span>, preprocess),                          <span class="c"># impute, scale, one-hot</span>
+    (<span class="s">"model"</span>, LogisticRegression(max_iter=<span class="n">1000</span>)),
+])</pre><h3 class="art-h">Test on data the model never saw</h3><p>An 80/20 stratified split gave 712 training and 179 test passengers. Precision, recall and F1 all came out at 0.783. For deployment the final model is refit on all the data, so these numbers describe the <strong>method</strong>, not that exact fitted object.</p><div class="proj-stats"><div class="proj-stat"><span class="large-text">82.6%</span><span class="small-text">5-fold CV</span></div><div class="proj-stat"><span class="large-text">83.2%</span><span class="small-text">Test accuracy</span></div><div class="proj-stat"><span class="large-text">0.865</span><span class="small-text">ROC-AUC</span></div><div class="proj-stat"><span class="large-text">179</span><span class="small-text">Test passengers</span></div></div><h3 class="art-h">The API</h3><p>Pydantic validates every request: ticket class must be 1, 2 or 3, age between 0 and 100, and optional fields can be omitted. Endpoints: <code>/health</code>, <code>/model-info</code>, <code>/predict</code> and <code>/predict/batch</code> (1 to 500 passengers). Each prediction returns <code>survived</code>, <code>probability</code> and <code>label</code>.</p><pre class="proj-code"><span class="k">class</span> Passenger(BaseModel):
+    pclass: Literal[<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+    sex: Literal[<span class="s">"male"</span>, <span class="s">"female"</span>]
+    age: float | <span class="k">None</span> = Field(<span class="k">None</span>, ge=<span class="n">0</span>, le=<span class="n">100</span>)
+    fare: float | <span class="k">None</span> = Field(<span class="k">None</span>, ge=<span class="n">0</span>, le=<span class="n">600</span>)
+
+@app.post(<span class="s">"/predict"</span>, response_model=Prediction)
+<span class="k">def</span> predict_one(passenger: Passenger):
+    <span class="k">return</span> predict([passenger])[<span class="n">0</span>]</pre><pre class="proj-code"><span class="k">curl</span> -X POST http://localhost:<span class="n">8000</span>/predict \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"pclass": 1, "sex": "female", "age": 29, "fare": 80, "embarked": "C"}'</span></pre><h3 class="art-h">Packaging with Docker</h3><p>The Dockerfile runs the training script <strong>during the build</strong>. The model inside the image always matches the code and library versions it was built with, which avoids the classic "works on my machine" pickle error.</p><pre class="proj-code"><span class="k">COPY</span> src ./src
+<span class="k">COPY</span> data ./data
+<span class="c"># Train inside the image so the model matches the code and library versions</span>
+<span class="k">RUN</span> mkdir -p models reports &amp;&amp; python -m src.train
+<span class="k">CMD</span> [<span class="s">"uvicorn"</span>, <span class="s">"api.main:app"</span>, <span class="s">"--host"</span>, <span class="s">"0.0.0.0"</span>, <span class="s">"--port"</span>, <span class="s">"8000"</span>]</pre><div class="proj-note"><strong>Takeaway.</strong> Put preprocessing inside the pipeline, keep a baseline, and judge the model on data it has not seen. The API is then the easy part.</div>
+                <div class="proj-btns">
+                    <a class="main-btn" href="../projects/ml-api-project.html">
+                        <span class="btn-text">View the project</span>
+                        <span class="btn-icon"><i class="fas fa-external-link-alt"></i></span>
+                    </a>
+                    <a class="main-btn" href="../index.html#blogs">
+                        <span class="btn-text">All articles</span>
+                        <span class="btn-icon"><i class="far fa-newspaper"></i></span>
+                    </a>
+                </div>
+                <div class="art-nav"><a class="proj-card" href="rag-chatbot.html"><small>Next article</small><strong>How I Built a RAG Chatbot</strong></a><a class="proj-card" href="tfidf-vs-transformers.html"><small>Next article</small><strong>TF-IDF vs Transformers for Urdu</strong></a></div>
+            </article>
+        </div>
+    </main>
+
+    <div class="controls">
+        <a class="control" data-id="home" href="../index.html#home" aria-label="Home"><i class="fas fa-home"></i></a>
+        <a class="control" data-id="about" href="../index.html#about" aria-label="About"><i class="fas fa-user"></i></a>
+        <a class="control" data-id="portfolio" href="../index.html#portfolio" aria-label="Portfolio"><i class="fas fa-briefcase"></i></a>
+        <a class="control active-btn" data-id="blogs" href="../index.html#blogs" aria-label="Blogs"><i class="far fa-newspaper"></i></a>
+        <a class="control" data-id="contact" href="../index.html#contact" aria-label="Contact"><i class="fas fa-envelope-open"></i></a>
+    </div>
+    <div class="theme-btn">
+        <i class="fas fa-adjust"></i>
+    </div>
+    <script src="../scripts/project.js"></script>
+    <script src="../scripts/article.js"></script>
+    <script src="../scripts/motion.js"></script>
+    <script src="../scripts/cursor.js"></script>
+    <script src="../scripts/chatbot-kb.js"></script>
+    <script src="../scripts/chatbot.js"></script>
+</body>
+
+</html>

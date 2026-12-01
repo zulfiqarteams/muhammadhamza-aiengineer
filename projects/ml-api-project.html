@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End-to-End ML Project with API | Muhammad Hamza Sajid</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/project.css">
+    <link rel="stylesheet" href="../styles/motion.css">
+    <link rel="stylesheet" href="../styles/cursor.css">
+    <link rel="stylesheet" href="../styles/chatbot.css">
+    <link rel="stylesheet" href="../styles/lightmode.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../img/hamza.jpg">
+</head>
+
+<body class="main-content">
+    <script>try{if(localStorage.getItem("hs-theme")==="light")document.body.classList.add("light-mode")}catch(e){}</script>
+    <main class="proj-page" data-motion-root>
+        <div class="proj-wrap">
+            <a class="proj-back" href="../index.html#portfolio"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
+            <div class="main-title">
+                <h2>End-to-End ML <span>Project with API</span><span class="bg-text">ml + api</span></h2>
+            </div>
+            <p class="port-text">Titanic survival prediction from raw CSV to a deployed API: cleaning, EDA, feature engineering, model comparison, tuning and a FastAPI endpoint packaged with Docker.</p>
+            <h4 class="stat-title">Tech stack</h4>
+            <ul class="tech-grid"><li class="tech-tile"><span class="tech-ico"><i class="fab fa-python"></i></span><span class="tech-txt"><strong>Python</strong><small>Core language</small></span></li><li class="tech-tile"><span class="tech-ico"><i class="fas fa-table"></i></span><span class="tech-txt"><strong>Pandas</strong><small>Data cleaning &amp; EDA</small></span></li><li class="tech-tile"><span class="tech-ico"><i class="fas fa-chart-line"></i></span><span class="tech-txt"><strong>Matplotlib</strong><small>Visual analysis</small></span></li><li class="tech-tile"><span class="tech-ico"><i class="fas fa-brain"></i></span><span class="tech-txt"><strong>Scikit-learn</strong><small>Models &amp; pipeline</small></span></li><li class="tech-tile"><span class="tech-ico"><i class="fas fa-bolt"></i></span><span class="tech-txt"><strong>FastAPI</strong><small>REST API backend</small></span></li><li class="tech-tile"><span class="tech-ico"><i class="fab fa-docker"></i></span><span class="tech-txt"><strong>Docker</strong><small>Packaged &amp; portable</small></span></li></ul>
+            <div class="proj-stats"><div class="proj-stat"><p class="large-text">82.6%</p><p class="small-text">5-fold CV accuracy</p></div><div class="proj-stat"><p class="large-text">83.2%</p><p class="small-text">Test accuracy</p></div><div class="proj-stat"><p class="large-text">0.865</p><p class="small-text">ROC-AUC</p></div><div class="proj-stat"><p class="large-text">179</p><p class="small-text">Test passengers</p></div></div>
+            <div class="proj-shot"><img src="../img/mlapi.jpg" alt="End-to-End ML Project with API interface"></div>
+
+            <h4 class="stat-title">What it does</h4>
+            <ul class="proj-features"><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Logistic Regression selected: 82.6% in 5-fold cross-validation (baseline 61.7%)</p></li><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Held-out test set of 179 passengers: 83.2% accuracy, F1 78.3%, ROC-AUC 0.865</p></li><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Feature engineering lives inside the saved pipeline, so the API takes raw passenger fields with no train/serve mismatch</p></li><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Single and batch prediction endpoints with validated input, plus a demo page</p></li><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Model is trained during the Docker image build</p></li></ul>
+
+            <h4 class="stat-title">Run it locally</h4>
+            <pre class="proj-code">docker compose up --build
+# open http://localhost:8000 (demo) or /docs (API)</pre>
+            <div class="proj-note">This project needs a Python backend, so it cannot run on GitHub Pages. Download the full source code below and run it on your computer, or see the README inside the zip for details.</div>
+            <div class="proj-btns">
+                <a class="main-btn" href="ml-api-project.zip" download>
+                    <span class="btn-text">Download source code (zip)</span>
+                    <span class="btn-icon"><i class="fas fa-download"></i></span>
+                </a>
+                <a class="main-btn" href="https://github.com/muhammadhamza-AiEngineer" target="_blank" rel="noopener">
+                    <span class="btn-text">GitHub profile</span>
+                    <span class="btn-icon"><i class="fab fa-github"></i></span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <div class="controls">
+        <a class="control" data-id="home" href="../index.html#home" aria-label="Home"><i class="fas fa-home"></i></a>
+        <a class="control" data-id="about" href="../index.html#about" aria-label="About"><i class="fas fa-user"></i></a>
+        <a class="control active-btn" data-id="portfolio" href="../index.html#portfolio" aria-label="Portfolio"><i class="fas fa-briefcase"></i></a>
+        <a class="control" data-id="blogs" href="../index.html#blogs" aria-label="Blogs"><i class="far fa-newspaper"></i></a>
+        <a class="control" data-id="contact" href="../index.html#contact" aria-label="Contact"><i class="fas fa-envelope-open"></i></a>
+    </div>
+    <div class="theme-btn">
+        <i class="fas fa-adjust"></i>
+    </div>
+    <script src="../scripts/project.js"></script>
+    <script src="../scripts/motion.js"></script>
+    <script src="../scripts/cursor.js"></script>
+    <script src="../scripts/chatbot-kb.js"></script>
+    <script src="../scripts/chatbot.js"></script>
+</body>
+
+</html>

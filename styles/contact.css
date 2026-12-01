@@ -1,0 +1,182 @@
+/* =====================================================================
+   CONTACT SECTION: refactor
+   Loads AFTER styles.css / motion.css / chatbot.css, so it overrides the old
+   contact rules without touching them. Uses only the existing --color-* tokens,
+   so dark mode and light mode keep working exactly as before.
+   ===================================================================== */
+
+/* ---------- 1. Header watermark ----------
+   The old watermark repeated the word "CONTACT" at a bigger size right behind
+   "CONTACT ME", so the letters collided. It now says "CONNECT", is wider-spaced,
+   and scales in em (relative to the title), so it stays centred at every size. */
+#contact .main-title h2 .bg-text {
+  font-size: 1.6em;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;          /* balances the trailing letter-spacing so it is truly centred */
+  font-weight: 800;
+}
+@media screen and (max-width: 700px) { #contact .main-title h2 .bg-text { font-size: 1.4em; } }
+@media screen and (max-width: 600px) { #contact .main-title h2 .bg-text { font-size: 1.25em; letter-spacing: 0.1em; padding-left: 0.1em; } }
+
+/* ---------- 3. Spacing and two-column layout ---------- */
+#contact.container {
+  padding-top: 2.5rem;
+  padding-bottom: 2rem;
+  padding-left: 6rem;
+  padding-right: 9rem;            /* keeps clear of the right-hand navigation dock */
+}
+#contact .contact-container { max-width: 1040px; margin: 0 auto; }
+
+#contact .contact-content-con {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  padding-top: 1.25rem;
+}
+#contact .left-contact,
+#contact .right-contact { flex: none; margin: 0; min-width: 0; }
+
+#contact .left-contact h4 { margin-top: 0; font-size: 1.6rem; line-height: 1.3; }
+#contact .left-contact p.contact-lead { margin: 0.4rem 0 1rem; line-height: 1.7rem; }
+
+/* Rows: label column + value column, so every colon lines up. */
+#contact .contact-info { font-size: 0.95rem; }
+#contact .contact-info .contact-item {
+  display: grid;
+  grid-template-columns: 8.4rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: 0.25rem;
+  margin: 0;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-grey-5);
+}
+#contact .contact-info .contact-item:last-child { border-bottom: 0; }
+#contact .contact-info .contact-item .icon {
+  display: grid;
+  grid-template-columns: 1.8rem auto;
+  align-items: center;
+  white-space: nowrap;
+}
+#contact .contact-info .contact-item .icon i { font-size: 1.05rem; }
+#contact .contact-info .contact-item p {
+  display: flex;
+  gap: 0.55rem;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.5;
+  min-width: 0;
+}
+#contact .contact-info .contact-item p::before { content: ":"; flex: none; }   /* the colon lives in CSS, so it can never drift */
+#contact .contact-info .contact-item p span { min-width: 0; overflow-wrap: break-word; font-size: inherit; }
+#contact .contact-info a { color: inherit; text-decoration: none; }
+#contact .contact-info a:hover,
+#contact .contact-info a:focus-visible { color: var(--color-secondary); }
+
+#contact .contact-icon { margin-top: 1.1rem; }
+#contact .contact-icon a { width: 44px; height: 44px; margin: 0 0.8rem 0 0; }
+
+/* Form */
+#contact .right-contact .input-control { margin: 0 0 0.9rem; }
+#contact .right-contact .input-control.i-c-2 { display: flex; flex-direction: row; gap: 1rem; }
+#contact .right-contact .input-control.i-c-2 > * { flex: 1 1 0; min-width: 0; margin: 0; }   /* cancels the old stacked margins */
+#contact .right-contact .input-control input,
+#contact .right-contact .input-control textarea { padding: 0.75rem 1.1rem; }
+#contact .right-contact .input-control textarea { min-height: 7.5rem; }
+#contact .right-contact .input-control input:focus-visible,
+#contact .right-contact .input-control textarea:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-secondary);
+}
+.hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* ---------- 4. "Send Message" button: same pill as Download CV / View CV ---------- */
+#contact button.main-btn {
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  -webkit-appearance: none;
+          appearance: none;
+}
+#contact .right-contact .submit-btn { justify-content: flex-start; margin-bottom: 0.9rem; }
+#contact .right-contact .cv-btns { margin-bottom: 0; }
+#contact .send-btn[disabled] { opacity: 0.75; cursor: progress; }
+#contact .send-btn[disabled]::before { transform: translateX(0); }   /* keep the fill while sending */
+#contact .send-btn[disabled] .btn-text { color: #fff; }
+
+/* Toast (inline success / error message) */
+.toast {
+  position: fixed;
+  z-index: 60;                    /* above the chat widget (50) and the nav dock (10) */
+  left: 50%;
+  top: 1.25rem;                   /* top of the screen: never covers the form, the dock or the chat launcher */
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 11rem));   /* never reaches the right-hand dock */
+  padding: 0.85rem 1.1rem;
+  border-radius: 14px;
+  border-left: 4px solid var(--color-secondary);
+  background: var(--color-grey-5);
+  color: var(--color-white);
+  box-shadow: var(--box-shadow-1);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate(-50%, -16px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.toast[hidden] { display: none; }
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.toast i { flex: none; margin-top: 0.2rem; font-size: 1.1rem; color: var(--color-secondary); }
+.toast.is-error { border-left-color: #e5484d; }
+.toast.is-error i { color: #e5484d; }
+
+/* ---------- Responsive ---------- */
+/* Tablets and small laptops: stay two-column down to 900px, with room for the dock */
+@media screen and (max-width: 1070px) {
+  #contact.container { padding-left: 3rem; padding-right: 7rem; }
+  #contact .contact-content-con { gap: 2rem; }
+}
+/* Below 900px there is not enough width for two columns: stack them */
+@media screen and (max-width: 900px) {
+  #contact .contact-content-con { display: flex; flex-direction: column; gap: 2rem; }
+  #contact .right-contact { margin: 0 0 4rem; }
+}
+@media screen and (max-width: 700px) {
+  #contact.container { padding-left: 2rem; padding-right: 6.5rem; }   /* dock still sits on the right here */
+  #contact .right-contact .input-control.i-c-2 { flex-direction: column; gap: 0.9rem; }
+}
+
+/* Phones: the dock becomes a bottom bar, so the content can use the full width */
+@media screen and (max-width: 600px) {
+  #contact.container { padding: 5.25rem 1.25rem 7rem !important; }   /* top clears the theme button */
+  #contact .contact-container { max-width: none; }
+  #contact .contact-content-con { padding-top: 0.75rem; }
+  #contact .left-contact h4 { font-size: 1.35rem; }
+  #contact .contact-info { font-size: 0.875rem; }
+  #contact .contact-info .contact-item {
+    flex-direction: initial;       /* cancels the old "stack label above value" rule */
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    margin: 0;
+  }
+  #contact .contact-info .contact-item .icon { grid-template-columns: 1.5rem auto; }
+  #contact .contact-info .contact-item p { font-size: inherit; color: inherit; gap: 0.4rem; }
+  #contact .right-contact { margin-bottom: 0; }
+  #contact .right-contact .submit-btn { flex-wrap: wrap; }
+  #contact .right-contact .main-btn { width: 100%; max-width: 15rem; justify-content: space-between; }
+
+  /* toast: full width minus room for the theme button on the right */
+  .toast {
+    left: 1rem; right: 5rem; top: 0.75rem; width: auto; max-width: none;
+    transform: translateY(-16px);
+  }
+  .toast.is-visible { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast { transition: none; }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How I Built a RAG Chatbot | Muhammad Hamza Sajid</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/project.css">
+    <link rel="stylesheet" href="../styles/article.css">
+    <link rel="stylesheet" href="../styles/motion.css">
+    <link rel="stylesheet" href="../styles/cursor.css">
+    <link rel="stylesheet" href="../styles/chatbot.css">
+    <link rel="stylesheet" href="../styles/lightmode.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../img/hamza.jpg">
+    <!-- SEO -->
+    <meta name="description" content="Build a PDF question-answering RAG chatbot with ChromaDB and FastAPI: chunking, retrieval, citations and an honest &quot;not found&quot; rule.">
+    <meta name="author" content="Muhammad Hamza Sajid">
+    <meta name="theme-color" content="#191d2b">
+    <link rel="canonical" href="https://muhammadhamza-aiengineer.github.io/Portfolio/articles/rag-chatbot.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Muhammad Hamza Sajid">
+    <meta property="og:title" content="How I Built a RAG Chatbot | Muhammad Hamza Sajid">
+    <meta property="og:description" content="Build a PDF question-answering RAG chatbot with ChromaDB and FastAPI: chunking, retrieval, citations and an honest &quot;not found&quot; rule.">
+    <meta property="og:url" content="https://muhammadhamza-aiengineer.github.io/Portfolio/articles/rag-chatbot.html">
+    <meta property="og:image" content="https://muhammadhamza-aiengineer.github.io/Portfolio/img/blog1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How I Built a RAG Chatbot | Muhammad Hamza Sajid">
+    <meta name="twitter:description" content="Build a PDF question-answering RAG chatbot with ChromaDB and FastAPI: chunking, retrieval, citations and an honest &quot;not found&quot; rule.">
+    <meta name="twitter:image" content="https://muhammadhamza-aiengineer.github.io/Portfolio/img/blog1.jpg">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How I Built a RAG Chatbot",
+      "description": "Build a PDF question-answering RAG chatbot with ChromaDB and FastAPI: chunking, retrieval, citations and an honest \"not found\" rule.",
+      "image": "https://muhammadhamza-aiengineer.github.io/Portfolio/img/blog1.jpg",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "inLanguage": "en",
+      "keywords": "Python RAG chatbot",
+      "author": {
+        "@id": "https://muhammadhamza-aiengineer.github.io/Portfolio/#person"
+      },
+      "mainEntityOfPage": "https://muhammadhamza-aiengineer.github.io/Portfolio/articles/rag-chatbot.html",
+      "publisher": {
+        "@id": "https://muhammadhamza-aiengineer.github.io/Portfolio/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://muhammadhamza-aiengineer.github.io/Portfolio/#person",
+      "name": "Muhammad Hamza Sajid",
+      "jobTitle": "AI Engineer",
+      "url": "https://muhammadhamza-aiengineer.github.io/Portfolio/",
+      "image": "https://muhammadhamza-aiengineer.github.io/Portfolio/img/hamza.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammadhamzaaiengineer",
+        "https://github.com/muhammadhamza-AiEngineer"
+      ],
+      "knowsAbout": [
+        "Python",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Retrieval-Augmented Generation",
+        "Large Language Models"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://muhammadhamza-aiengineer.github.io/Portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blogs",
+          "item": "https://muhammadhamza-aiengineer.github.io/Portfolio/#blogs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How I Built a RAG Chatbot",
+          "item": "https://muhammadhamza-aiengineer.github.io/Portfolio/articles/rag-chatbot.html"
+        }
+      ]
+    }
+  ]
+}</script>
+    <!-- /SEO -->
+</head>
+
+<body class="main-content">
+    <script>try{if(localStorage.getItem("hs-theme")==="light")document.body.classList.add("light-mode")}catch(e){}</script>
+    <div class="art-progress"></div>
+    <main class="proj-page" data-motion-root>
+        <div class="proj-wrap">
+            <a class="proj-back" href="../index.html#blogs"><i class="fas fa-arrow-left"></i> Back to blogs</a>
+            <div class="main-title">
+                <h2>How I Built a <span>RAG Chatbot</span><span class="bg-text">rag</span></h2>
+            </div>
+            <div class="art-meta">
+                <span><img src="../img/hamza.jpg" alt="Muhammad Hamza Sajid">Muhammad Hamza Sajid</span>
+                <span><i class="far fa-calendar"></i>28 Nov 2026</span>
+                <span><i class="far fa-clock"></i>3 min read</span>
+            </div>
+            <article class="art-body">
+                <div class="proj-chips"><span>RAG</span><span>ChromaDB</span><span>FastAPI</span><span>LLM</span></div>
+                <p>Upload a PDF, ask a question, get an answer that points to the exact page it came from. Here is how the Document Q&amp;A chatbot works and the decisions that mattered.</p>
+                <div class="proj-shot"><img src="../img/blog1.jpg" alt="How I Built a RAG Chatbot"></div>
+                <h3 class="art-h">Summary</h3><ul class="proj-features"><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Answers use <strong>only</strong> the uploaded PDFs and cite passages like [1] with file name and page.</p></li><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>Text is chunked <strong>per page</strong>, 800 characters with 120 overlap, so every citation carries a page number.</p></li><li class="proj-card"><span class="proj-ico"><i class="fas fa-check"></i></span><p>If no passage scores above <mark class="hl">0.15 cosine similarity</mark>, the bot says it could not find the answer instead of guessing.</p></li></ul><h3 class="art-h">The problem</h3><p>A plain LLM answers fluently even when it has no source. For documents that is risky: you cannot tell what came from the file and what was invented. The goal was simple: <strong>cited answers, or an honest "not found"</strong>.</p><h3 class="art-h">The pipeline</h3><div class="art-flow"><span>PDF</span><i class="fas fa-chevron-right"></i><span>Text per page</span><i class="fas fa-chevron-right"></i><span>Chunks</span><i class="fas fa-chevron-right"></i><span>Embeddings</span><i class="fas fa-chevron-right"></i><span>Vector search</span><i class="fas fa-chevron-right"></i><span>LLM answer</span></div><p><code>pypdf</code> extracts text page by page. Chunks are embedded with MiniLM (ChromaDB's built-in model, runs locally) and stored in a persistent ChromaDB collection using cosine distance. At question time the same model embeds the question, the closest chunks are retrieved, and only those go to the LLM.</p><div class="proj-stats"><div class="proj-stat"><span class="large-text">800</span><span class="small-text">Chunk size (chars)</span></div><div class="proj-stat"><span class="large-text">120</span><span class="small-text">Overlap (chars)</span></div><div class="proj-stat"><span class="large-text">4</span><span class="small-text">Top-k passages</span></div><div class="proj-stat"><span class="large-text">0.15</span><span class="small-text">Min similarity</span></div></div><h3 class="art-h">Chunking that keeps context</h3><p>Chunks follow paragraphs, then sentences, and only hard-split very long run-on text. The last 120 characters of each chunk are repeated at the start of the next, so a sentence cut at the boundary still appears whole somewhere. Chunking runs <strong>per page</strong>, which is what makes page citations possible.</p><pre class="proj-code">CHUNK_SIZE    = <span class="n">800</span>    <span class="c"># characters per chunk</span>
+CHUNK_OVERLAP = <span class="n">120</span>    <span class="c"># shared with the next chunk</span>
+TOP_K         = <span class="n">4</span>      <span class="c"># passages sent to the LLM</span>
+MIN_SCORE     = <span class="n">0.15</span>   <span class="c"># weaker matches are ignored</span></pre><h3 class="art-h">Saying "I don't know"</h3><p>ChromaDB returns a distance; the app converts it to similarity (<code>1 - distance</code>) and drops anything below the minimum. <mark class="hl">If nothing survives, the LLM is never called</mark> and the user gets a plain "could not find" message. That one rule removes most invented answers.</p><pre class="proj-code">score = round(<span class="n">1</span> - dist, <span class="n">3</span>)      <span class="c"># cosine similarity</span>
+<span class="k">if</span> score &gt;= floor:
+    hits.append({<span class="s">"text"</span>: text, <span class="s">"page"</span>: meta[<span class="s">"page"</span>], <span class="s">"score"</span>: score})
+
+<span class="k">if</span> not hits:
+    <span class="k">return</span> {<span class="s">"answer"</span>: <span class="s">"I could not find anything relevant in the uploaded documents."</span>, <span class="s">"sources"</span>: []}</pre><h3 class="art-h">Prompting for citations</h3><p>Passages are numbered and labelled with file and page before being sent. The system prompt tells the model to use only those passages, cite them as <code>[1]</code> or <code>[2][3]</code> right after each claim, and admit when the context lacks the answer. In the UI, clicking a number shows the passage, page and match score.</p><pre class="proj-code"><span class="c"># system prompt (shortened)</span>
+You answer questions using ONLY the numbered context passages.
+Cite passages with bracket numbers like [<span class="n">1</span>] or [<span class="n">2</span>][<span class="n">3</span>].
+If the context does not contain the answer, say so.</pre><h3 class="art-h">What is next</h3><p>Scanned PDFs have no text layer, so the app rejects them and asks for OCR first. Chunk size, overlap and top-k are not universal, so the project includes an evaluation script to tune them on your own test questions.</p><div class="proj-note"><strong>Good to know.</strong> With no API key the app still works in a limited mode and shows the closest passages only.</div>
+                <div class="proj-btns">
+                    <a class="main-btn" href="../projects/rag-chatbot.html">
+                        <span class="btn-text">View the project</span>
+                        <span class="btn-icon"><i class="fas fa-external-link-alt"></i></span>
+                    </a>
+                    <a class="main-btn" href="../index.html#blogs">
+                        <span class="btn-text">All articles</span>
+                        <span class="btn-icon"><i class="far fa-newspaper"></i></span>
+                    </a>
+                </div>
+                <div class="art-nav"><a class="proj-card" href="fastapi-titanic.html"><small>Next article</small><strong>Titanic to API with FastAPI</strong></a><a class="proj-card" href="tfidf-vs-transformers.html"><small>Next article</small><strong>TF-IDF vs Transformers for Urdu</strong></a></div>
+            </article>
+        </div>
+    </main>
+
+    <div class="controls">
+        <a class="control" data-id="home" href="../index.html#home" aria-label="Home"><i class="fas fa-home"></i></a>
+        <a class="control" data-id="about" href="../index.html#about" aria-label="About"><i class="fas fa-user"></i></a>
+        <a class="control" data-id="portfolio" href="../index.html#portfolio" aria-label="Portfolio"><i class="fas fa-briefcase"></i></a>
+        <a class="control active-btn" data-id="blogs" href="../index.html#blogs" aria-label="Blogs"><i class="far fa-newspaper"></i></a>
+        <a class="control" data-id="contact" href="../index.html#contact" aria-label="Contact"><i class="fas fa-envelope-open"></i></a>
+    </div>
+    <div class="theme-btn">
+        <i class="fas fa-adjust"></i>
+    </div>
+    <script src="../scripts/project.js"></script>
+    <script src="../scripts/article.js"></script>
+    <script src="../scripts/motion.js"></script>
+    <script src="../scripts/cursor.js"></script>
+    <script src="../scripts/chatbot-kb.js"></script>
+    <script src="../scripts/chatbot.js"></script>
+</body>
+
+</html>

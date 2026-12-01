@@ -1,0 +1,9 @@
+/* blog cards are links to articles/ */
+.blogs a.blog { display: flex; flex-direction: column; color: inherit; }
+.blogs a.blog .blog-text { flex: 1; display: flex; flex-direction: column; }
+.blogs .blog .blog-meta { margin-top: auto; }
+.blogs .blog:hover .blog-text h4 { color: var(--color-secondary); }
+.blogs .blog .blog-meta { display: flex; justify-content: space-between; align-items: center; font-size: .9rem; color: var(--color-grey-3); }
+.blogs .blog .blog-meta .more { color: var(--color-secondary); font-weight: 500; }
+.blogs .blog .blog-meta .more i { margin-left: .35rem; transition: transform .3s ease; }
+.blogs .blog:hover .blog-meta .more i { transform: translateX(4px); }
